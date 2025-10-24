@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>7a - Document Object Demo</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(to right, #ffecd2, #fcb69f);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      h1 {
+        color: #ff7e5f;
+      }
+      p {
+        font-size: 16px;
+        color: #333;
+        margin: 15px 0;
+      }
+      button {
+        padding: 10px 25px;
+        background-color: #ff7e5f;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background-color: #eb5e3b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>7a - Document Object</h1>
+      <p id="docOutput">Click the button to update content and background!</p>
+      <button onclick="updateDocument()">Update Document</button>
+    </div>
+
+    <script>
+      function updateDocument() {
+        document.getElementById("docOutput").innerText =
+          "Document updated using document object!";
+        document.body.style.backgroundColor = "#ffd6d6";
+        console.log("Title:", document.title, "| URL:", document.URL);
+      }
+    </script>
+  </body>
+</html>

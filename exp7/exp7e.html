@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>7e - String Object Demo</title>
+    <style>
+      body {
+        font-family: "Verdana", sans-serif;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        width: 500px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      h1 {
+        color: #e84393;
+      }
+      p {
+        color: #333;
+        font-size: 16px;
+        margin: 15px 0;
+      }
+      button {
+        padding: 10px 25px;
+        background-color: #e84393;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background-color: #c13584;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>7e - String Object</h1>
+      <p id="stringOutput">Click to see string operations</p>
+      <button onclick="showString()">Show String Info</button>
+    </div>
+
+    <script>
+      function showString() {
+        let str = "Hello JavaScript!";
+        document.getElementById("stringOutput").innerHTML = `
+        Original: ${str} <br>
+        Length: ${str.length} <br>
+        Upper: ${str.toUpperCase()} <br>
+        Lower: ${str.toLowerCase()} <br>
+        Substring(0,5): ${str.substring(0, 5)} <br>
+        Includes "Java": ${str.includes("Java")} <br>
+        Replace: ${str.replace("JavaScript", "JS")}
+      `;
+      }
+    </script>
+  </body>
+</html>

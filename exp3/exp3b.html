@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Embedding Audio and Video</title>
+    <style>
+      body {
+        background: linear-gradient(to right, #f8ffae, #43c6ac);
+        font-family: "Segoe UI", sans-serif;
+        text-align: center;
+        padding: 30px;
+      }
+      h2 {
+        color: #00695c;
+      }
+      video,
+      audio {
+        margin-top: 20px;
+        border: 4px solid #00695c;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <h2>🎬 HTML5 Audio and Video Demo 🎵</h2>
+
+    <h3>Embedded Video:</h3>
+    <video width="480" height="270" controls>
+      <source
+        src="https://www.w3schools.com/html/mov_bbb.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video>
+
+    <h3>Embedded Audio:</h3>
+    <audio controls>
+      <!-- 🎶 New working audio file -->
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+      Your browser does not support the audio element.
+    </audio>
+
+    <hr width="50%" color="#004d40" />
+    <p>
+      <b>Note:</b> You can replace the above links with your own files (e.g.,
+      <code>sample.mp4</code> or <code>sample.mp3</code>) if they are in the
+      same folder as this HTML file.
+    </p>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voter Eligibility - 6d</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3, #6a11cb, #2575fc);
+        background-size: 400% 400%;
+        animation: gradientAnim 15s ease infinite;
+        color: #fff;
+        padding: 20px;
+      }
+
+      @keyframes gradientAnim {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 40px 30px;
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      button {
+        padding: 12px 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      button:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5),
+          0 0 15px rgba(255, 255, 255, 0.2);
+      }
+
+      table {
+        margin: 25px auto 0;
+        border-collapse: collapse;
+        width: 80%;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 1rem;
+      }
+
+      th {
+        background: rgba(255, 255, 255, 0.15);
+        font-weight: 600;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .eligible {
+        color: #00ff99;
+        font-weight: 600;
+      }
+
+      .not-eligible {
+        color: #ff4b2b;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Voter Eligibility Check</h1>
+      <button onclick="getVoterInfo()">Enter Your Details</button>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function getVoterInfo() {
+        let name = prompt("Enter your name:");
+        if (!name) {
+          alert("Name is required!");
+          return;
+        }
+
+        let age = parseInt(prompt("Enter your age:"));
+        if (isNaN(age) || age < 0) {
+          alert("Enter a valid age!");
+          return;
+        }
+
+        let eligibility = age >= 18 ? "Can Vote" : "Cannot Vote";
+        let className = age >= 18 ? "eligible" : "not-eligible";
+
+        document.getElementById("result").innerHTML = `
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Eligibility</th>
+          </tr>
+          <tr>
+            <td>${name}</td>
+            <td>${age}</td>
+            <td class="${className}">${eligibility}</td>
+          </tr>
+        </table>
+      `;
+      }
+    </script>
+  </body>
+</html>

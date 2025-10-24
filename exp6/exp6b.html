@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JavaScript Output Methods</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #00c6ff, #0072ff, #8e2de2, #4a00e0);
+        background-size: 400% 400%;
+        animation: gradientMove 10s ease infinite;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+      }
+
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+      }
+
+      #demo1 {
+        margin: 15px 0;
+        padding: 15px 25px;
+        min-width: 300px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        font-size: 1.1rem;
+        transition: all 0.4s ease;
+      }
+
+      button {
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        padding: 14px 28px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 45px #ff416c;
+      }
+
+      footer {
+        position: absolute;
+        bottom: 15px;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .glow {
+        animation: glowEffect 1.5s ease-in-out infinite alternate;
+      }
+
+      @keyframes glowEffect {
+        from {
+          box-shadow: 0 0 10px #fff;
+        }
+        to {
+          box-shadow: 0 0 25px #00ffff, 0 0 50px #00ffff;
+        }
+      }
+    </style>
+
+    <script>
+      function showOutput() {
+        // innerHTML output
+        const demo = document.getElementById("demo1");
+        demo.innerHTML = "Output using innerHTML ✅";
+
+        // Simulate document.write() safely
+        const newPara = document.createElement("p");
+        newPara.textContent = "Output using simulated document.write() ✅";
+        newPara.style.color = "#ffebcd";
+        demo.appendChild(newPara);
+
+        // Alert
+        alert("Output using alert() ✅");
+
+        // Console output
+        console.log("Output using console.log() ✅");
+
+        // Add glowing effect after alert
+        demo.classList.add("glow");
+        demo.innerHTML += "<br>✨ All Output Methods Executed Successfully!";
+      }
+    </script>
+  </head>
+
+  <body>
+    <h1>JavaScript Output Methods</h1>
+    <div id="demo1">Click below to test the outputs</div>
+    <button onclick="showOutput()">Show Outputs</button>
+    <footer>Created by Lakshmi Surya 🌟</footer>
+  </body>
+</html>

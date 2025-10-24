@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>7h - User-defined Object Demo</title>
+    <style>
+      body {
+        font-family: "Verdana", sans-serif;
+        background: linear-gradient(to right, #ff9966, #ff5e62);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        width: 500px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      h1 {
+        color: #d32f2f;
+      }
+      p {
+        color: #333;
+        font-size: 16px;
+        margin: 15px 0;
+      }
+      button {
+        padding: 10px 25px;
+        background-color: #d32f2f;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background-color: #b71c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>7h - User-defined Object</h1>
+      <p id="userOutput">Click to see user-defined object info</p>
+      <button onclick="showUser()">Show User Object</button>
+    </div>
+
+    <script>
+      function showUser() {
+        function Student(name, age, grade) {
+          this.name = name;
+          this.age = age;
+          this.grade = grade;
+          this.displayInfo = function () {
+            return `Name: ${this.name}, Age: ${this.age}, Grade: ${this.grade}`;
+          };
+          Object.defineProperty(this, "info", {
+            get: function () {
+              return `${this.name} is ${this.age} years old, Grade ${this.grade}`;
+            },
+            set: function (value) {
+              let arr = value.split(",");
+              this.name = arr[0];
+              this.age = Number(arr[1]);
+              this.grade = arr[2];
+            },
+          });
+        }
+
+        let student1 = new Student("Alice", 15, "10th");
+        let output = `Method Output: ${student1.displayInfo()} <br>Accessor Get: ${
+          student1.info
+        } <br>`;
+        student1.info = "Bob,16,11th";
+        output += `After Setter: ${student1.displayInfo()} <br>Accessor Get: ${
+          student1.info
+        }`;
+        document.getElementById("userOutput").innerHTML = output;
+      }
+    </script>
+  </body>
+</html>

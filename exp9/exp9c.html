@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form - 9c</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(120deg, #ff6a00, #ee0979, #6a11cb);
+        background-size: 600% 600%;
+        animation: gradientAnim 12s ease infinite;
+        padding: 20px;
+        color: #fff;
+      }
+
+      @keyframes gradientAnim {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(25px);
+        border-radius: 25px;
+        padding: 40px 30px;
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      input {
+        width: 80%;
+        padding: 12px 15px;
+        margin: 10px 0;
+        border-radius: 15px;
+        border: none;
+        outline: none;
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        font-size: 16px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      input:focus {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        transform: scale(1.05);
+      }
+
+      button {
+        width: 50%;
+        padding: 14px 20px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 15px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      button:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5),
+          0 0 15px rgba(255, 255, 255, 0.2);
+      }
+
+      #regResult {
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.15);
+        min-height: 50px;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Registration Form</h1>
+      <input type="text" id="name" placeholder="Enter Name" />
+      <input type="text" id="mobile" placeholder="Enter Mobile (10 digits)" />
+      <input type="email" id="email" placeholder="Enter Email" />
+      <button onclick="validateRegistration()">Submit</button>
+      <div id="regResult">Result will appear here</div>
+    </div>
+
+    <script>
+      function validateRegistration() {
+        const name = document.getElementById("name").value.trim();
+        const mobile = document.getElementById("mobile").value.trim();
+        const email = document.getElementById("email").value.trim();
+        let messages = [];
+
+        // Name validation: starts with letter, alphanumeric, length >=6
+        const nameRegex = /^[A-Za-z][A-Za-z0-9]{5,}$/;
+        if (!nameRegex.test(name))
+          messages.push(
+            "Name must start with a letter and have at least 6 alphanumeric characters."
+          );
+
+        // Mobile validation: exactly 10 digits
+        const mobileRegex = /^\d{10}$/;
+        if (!mobileRegex.test(mobile))
+          messages.push("Mobile must be exactly 10 digits.");
+
+        // Email validation
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (!emailRegex.test(email))
+          messages.push("Email must be valid (example@example.com).");
+
+        const resultDiv = document.getElementById("regResult");
+        if (messages.length > 0) {
+          resultDiv.style.color = "#ffcccc";
+          resultDiv.innerHTML = messages.join("<br>");
+        } else {
+          resultDiv.style.color = "#ccffcc";
+          resultDiv.innerHTML = "Registration successful!";
+        }
+      }
+    </script>
+  </body>
+</html>

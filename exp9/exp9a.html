@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive JS Functions</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* General Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Animated Gradient Background */
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(270deg, #ff5f6d, #ffc371, #6a11cb, #2575fc);
+        background-size: 800% 800%;
+        animation: gradientAnimation 15s ease infinite;
+        color: #fff;
+        padding: 20px;
+      }
+
+      @keyframes gradientAnimation {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Glassmorphism Container */
+      .container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(25px);
+        border-radius: 25px;
+        padding: 40px 30px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      input[type="number"],
+      input[type="text"] {
+        width: 75%;
+        padding: 12px 15px;
+        font-size: 16px;
+        border-radius: 15px;
+        border: none;
+        margin-bottom: 25px;
+        outline: none;
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      input[type="number"]:focus {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        transform: scale(1.05);
+      }
+
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      button {
+        flex: 1 1 40%;
+        padding: 14px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 15px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      button:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5),
+          0 0 15px rgba(255, 255, 255, 0.2);
+      }
+
+      #result {
+        margin-top: 30px;
+        padding: 25px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.15);
+        text-align: center;
+        font-size: 1.2rem;
+        min-height: 60px;
+        transition: all 0.4s ease;
+        box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>JS Functions Hub</h1>
+      <input type="number" id="numInput" placeholder="Enter a number" />
+      <div class="buttons">
+        <button onclick="calculateFactorial()">Factorial</button>
+        <button onclick="generateFibonacci()">Fibonacci</button>
+        <button onclick="listPrimes()">Prime Numbers</button>
+        <button onclick="checkPalindrome()">Palindrome</button>
+      </div>
+      <div id="result">Result will appear here</div>
+    </div>
+
+    <script>
+      // Factorial
+      function calculateFactorial() {
+        const num = parseInt(document.getElementById("numInput").value);
+        if (isNaN(num) || num < 0) {
+          document.getElementById("result").innerText =
+            "Please enter a non-negative integer.";
+          return;
+        }
+        let factorial = 1;
+        for (let i = 1; i <= num; i++) factorial *= i;
+        document.getElementById(
+          "result"
+        ).innerText = `Factorial of ${num} is ${factorial}`;
+      }
+
+      // Fibonacci
+      function generateFibonacci() {
+        const num = parseInt(document.getElementById("numInput").value);
+        if (isNaN(num) || num <= 0) {
+          document.getElementById("result").innerText =
+            "Please enter a positive integer.";
+          return;
+        }
+        let fib = [0, 1];
+        for (let i = 2; i < num; i++) fib[i] = fib[i - 1] + fib[i - 2];
+        const series = fib.slice(0, num).join(", ");
+        document.getElementById(
+          "result"
+        ).innerText = `Fibonacci series (${num} terms): ${series}`;
+      }
+
+      // Prime Numbers
+      function listPrimes() {
+        const num = parseInt(document.getElementById("numInput").value);
+        if (isNaN(num) || num < 2) {
+          document.getElementById("result").innerText =
+            "Enter a number >= 2 to find prime numbers.";
+          return;
+        }
+        let primes = [];
+        for (let i = 2; i <= num; i++) {
+          let isPrime = true;
+          for (let j = 2; j <= Math.sqrt(i); j++) {
+            if (i % j === 0) {
+              isPrime = false;
+              break;
+            }
+          }
+          if (isPrime) primes.push(i);
+        }
+        document.getElementById(
+          "result"
+        ).innerText = `Prime numbers up to ${num}: ${primes.join(", ")}`;
+      }
+
+      // Palindrome Check
+      function checkPalindrome() {
+        const num = document.getElementById("numInput").value.trim();
+        if (!num) {
+          document.getElementById("result").innerText =
+            "Enter a number or text to check palindrome.";
+          return;
+        }
+        const reversed = num.split("").reverse().join("");
+        document.getElementById("result").innerText =
+          num === reversed
+            ? `${num} is a palindrome.`
+            : `${num} is not a palindrome.`;
+      }
+    </script>
+  </body>
+</html>

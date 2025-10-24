@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Creative Background</title>
+    <style>
+      body {
+        margin: 0;
+        height: 2000px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #e0f7fa;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-12deg);
+        width: 500px;
+        height: 500px;
+        background: url("https://www.india.com/wp-content/uploads/2022/09/Virat-Kohli-T20i-Hundred-3.jpg")
+          center/cover no-repeat;
+        opacity: 0.25;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        z-index: -1;
+      }
+
+      h1 {
+        text-align: center;
+        padding-top: 250px;
+        font-size: 48px;
+        color: #00796b;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      p {
+        width: 60%;
+        margin: 50px auto;
+        font-size: 18px;
+        line-height: 1.8;
+        color: #004d40;
+        text-align: justify;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dynamic Tilted Background</h1>
+    <p>
+      This layout uses a fixed, tilted background image with opacity and shadow
+      to create a modern, professional, and visually appealing effect. The image
+      remains in place during scrolling and adds depth to the page.
+    </p>
+    <p>
+      The pseudo-element allows independent styling of the background without
+      affecting content, making the design clean and creative.
+    </p>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>7c - Array Object Demo</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(to right, #f7971e, #ffd200);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        width: 450px;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      h1 {
+        color: #ff5733;
+      }
+      p {
+        color: #333;
+        font-size: 16px;
+        margin: 15px 0;
+      }
+      button {
+        padding: 10px 25px;
+        background-color: #ff5733;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background-color: #e04b2f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>7c - Array Object</h1>
+      <p id="arrayOutput">Click to see array output</p>
+      <button onclick="showArray()">Show Array Info</button>
+    </div>
+
+    <script>
+      function showArray() {
+        let fruits = ["Apple", "Banana", "Mango"];
+        fruits.push("Pineapple");
+        fruits.sort();
+        document.getElementById(
+          "arrayOutput"
+        ).innerHTML = `Fruits: ${fruits.join(", ")} | Length: ${fruits.length}`;
+      }
+    </script>
+  </body>
+</html>

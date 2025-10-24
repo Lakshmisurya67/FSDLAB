@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>8a - Largest Number</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(to right, #ffeaa7, #fab1a0);
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      h1 {
+        color: #d63031;
+        margin-bottom: 15px;
+      }
+      button {
+        padding: 10px 25px;
+        background: #d63031;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #c0392b;
+      }
+      p {
+        margin-top: 15px;
+        font-size: 16px;
+        color: #2d3436;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>8a - Largest of Three Numbers</h1>
+      <button onclick="findLargest()">Enter Numbers</button>
+      <p id="largestOutput"></p>
+    </div>
+
+    <script>
+      function findLargest() {
+        let num1 = parseInt(prompt("Enter first number:"));
+        let num2 = parseInt(prompt("Enter second number:"));
+        let num3 = parseInt(prompt("Enter third number:"));
+        let message =
+          num1 === num2 && num2 === num3
+            ? "EQUAL NUMBERS"
+            : `LARGER NUMBER: ${Math.max(num1, num2, num3)}`;
+        alert(message);
+        document.getElementById("largestOutput").innerText = message;
+      }
+    </script>
+  </body>
+</html>

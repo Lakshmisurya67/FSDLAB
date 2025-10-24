@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>7d - Math Object Demo</title>
+    <style>
+      body {
+        font-family: "Verdana", sans-serif;
+        background: linear-gradient(to right, #74ebd5, #acb6e5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        width: 450px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      h1 {
+        color: #4b6cb7;
+      }
+      p {
+        color: #333;
+        font-size: 16px;
+        margin: 15px 0;
+      }
+      button {
+        padding: 10px 25px;
+        background-color: #4b6cb7;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background-color: #3a539b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>7d - Math Object</h1>
+      <p id="mathOutput">Click to see Math object operations</p>
+      <button onclick="showMath()">Show Math Info</button>
+    </div>
+
+    <script>
+      function showMath() {
+        let num = 7.8;
+        document.getElementById("mathOutput").innerHTML = `
+        Number: ${num} <br>
+        Round: ${Math.round(num)} <br>
+        Floor: ${Math.floor(num)} <br>
+        Ceil: ${Math.ceil(num)} <br>
+        Random: ${Math.random().toFixed(2)} <br>
+        Max(5,10,20): ${Math.max(5, 10, 20)} <br>
+        Min(5,10,20): ${Math.min(5, 10, 20)}
+      `;
+      }
+    </script>
+  </body>
+</html>

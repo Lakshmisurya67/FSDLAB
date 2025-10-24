@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>7f - RegEx Object Demo</title>
+    <style>
+      body {
+        font-family: "Verdana", sans-serif;
+        background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        width: 500px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      h1 {
+        color: #6a11cb;
+      }
+      p {
+        color: #333;
+        font-size: 16px;
+        margin: 15px 0;
+      }
+      button {
+        padding: 10px 25px;
+        background-color: #6a11cb;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background-color: #4b0dab;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>7f - RegEx Object</h1>
+      <p id="regexOutput">Click to see RegEx operations</p>
+      <button onclick="showRegex()">Show RegEx Info</button>
+    </div>
+
+    <script>
+      function showRegex() {
+        let text = "The rain in Spain stays mainly in the plain.";
+        let pattern = /ain/g;
+        let matches = text.match(pattern);
+        let replaced = text.replace(pattern, "ane");
+        let testResult = /Spain/.test(text);
+        document.getElementById("regexOutput").innerHTML = `
+        Text: ${text} <br>
+        Matches /ain/: ${matches} <br>
+        Replaced Text: ${replaced} <br>
+        Contains "Spain": ${testResult}
+      `;
+      }
+    </script>
+  </body>
+</html>

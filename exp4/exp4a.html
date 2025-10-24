@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Advanced CSS Selectors Demo</title>
+    <style>
+      /* ----------------- SIMPLE SELECTORS ----------------- */
+      /* Element Selector */
+      h1 {
+        color: #2c3e50;
+        text-align: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* ID Selector */
+      #intro {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-left: 5px solid #3498db;
+      }
+
+      /* Class Selector */
+      .highlight {
+        color: #e74c3c;
+        font-weight: bold;
+      }
+
+      /* Group Selector */
+      h2,
+      h3 {
+        font-family: "Arial", sans-serif;
+        color: #16a085;
+      }
+
+      /* Universal Selector */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ----------------- COMBINATOR SELECTORS ----------------- */
+      /* Descendant Selector */
+      section p {
+        line-height: 1.6;
+        margin-bottom: 10px;
+        color: #34495e;
+      }
+
+      /* Child Selector */
+      section > ul {
+        list-style-type: square;
+        padding-left: 20px;
+      }
+
+      /* Adjacent Sibling Selector */
+      h4 + p {
+        color: #8e44ad;
+        font-style: italic;
+      }
+
+      /* General Sibling Selector */
+      h4 ~ ul {
+        list-style-type: circle;
+        margin-left: 20px;
+      }
+
+      /* ----------------- PSEUDO-CLASS SELECTORS ----------------- */
+      a:hover {
+        color: #e67e22;
+        text-decoration: underline;
+      }
+
+      button:active {
+        transform: scale(0.95);
+        background-color: #2980b9;
+        color: white;
+      }
+
+      /* ----------------- PSEUDO-ELEMENT SELECTORS ----------------- */
+      p::first-letter {
+        font-size: 2em;
+        color: #c0392b;
+        font-weight: bold;
+      }
+
+      p::after {
+        content: " ✔";
+        color: green;
+      }
+
+      /* ----------------- ATTRIBUTE SELECTORS ----------------- */
+      input[type="text"] {
+        padding: 8px;
+        border: 2px solid #2ecc71;
+        border-radius: 4px;
+      }
+
+      input[type="submit"][value="Send"] {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      input[type="submit"][value="Send"]:hover {
+        background-color: #2980b9;
+      }
+
+      /* PROFESSIONAL LAYOUT */
+      body {
+        background-color: #ecf0f1;
+        padding: 20px;
+        font-family: "Verdana", sans-serif;
+      }
+
+      section {
+        background-color: #ffffff;
+        padding: 20px;
+        margin: 20px auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin-bottom: 10px;
+      }
+
+      ul li {
+        margin-bottom: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Advanced CSS Selectors Demo</h1>
+
+    <section id="intro">
+      <h2>Simple Selectors</h2>
+      <p class="highlight">
+        This paragraph uses a class selector called "highlight".
+      </p>
+      <h3>Group Selector Example</h3>
+      <p>Multiple elements styled using a single rule.</p>
+    </section>
+
+    <section>
+      <h2>Combinator Selectors</h2>
+      <h4>Adjacent Sibling Example</h4>
+      <p>This paragraph comes immediately after the heading.</p>
+
+      <h4>General Sibling Example</h4>
+      <ul>
+        <li>Sibling Item 1</li>
+        <li>Sibling Item 2</li>
+      </ul>
+
+      <p>Descendant and child selectors style this paragraph and list.</p>
+      <ul>
+        <li>Child Item 1</li>
+        <li>Child Item 2</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Pseudo-Classes</h2>
+      <a href="#">Hover over me!</a>
+      <br /><br />
+      <button>Click Me</button>
+    </section>
+
+    <section>
+      <h2>Pseudo-Elements</h2>
+      <p>
+        This paragraph demonstrates the first-letter and after pseudo-elements.
+      </p>
+    </section>
+
+    <section>
+      <h2>Attribute Selectors</h2>
+      <form>
+        <input type="text" placeholder="Your Name" />
+        <input type="submit" value="Send" />
+      </form>
+    </section>
+  </body>
+</html>
